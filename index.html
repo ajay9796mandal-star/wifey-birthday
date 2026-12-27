@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OURS ♡ — Happy Birthday, Wifey</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: radial-gradient(circle at top, #1f1235 0%, #0d081a 60%, #06030d 100%);
+      color: #fce7f3;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #2d143b 0%, #090412 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #overlay h1 {
+      font-size: 2rem;
+      color: #f9a8d4;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    #overlay p {
+      font-size: 1rem;
+      color: #e9d5ff;
+      margin-bottom: 28px;
+      max-width: 320px;
+    }
+    .open-btn {
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      color: #fff;
+      border: none;
+      padding: 15px 34px;
+      font-size: 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(236, 72, 153, 0.55);
+      transition: transform 0.2s ease;
+    }
+    .open-btn:active { transform: scale(0.95); }
+
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+      position: relative;
+      z-index: 2;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    header .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f472b6;
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    header h2 {
+      font-size: 2.3rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: #d8b4fe;
+      font-style: italic;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(249, 168, 212, 0.2);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 {
+      color: #f9a8d4;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+
+    .envelopes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .env-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #fce7f3;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .env-content {
+      display: none;
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      color: #f3e8ff;
+      font-size: 0.96rem;
+    }
+    .env-content.open { display: block; }
+
+    .letter p { margin-bottom: 16px; color: #f5d0fe; }
+    .signature {
+      margin-top: 22px;
+      font-style: italic;
+      color: #f9a8d4;
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: rgba(249, 168, 212, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="nastelbom-happy-birthday-495860.mp3" loop preload="auto"></audio>
+
+  <div id="overlay">
+    <h1>Happy Birthday, Wifey ♡</h1>
+    <p>Daddy made a quiet little corner of the internet just for you. Turn your volume up and tap below.</p>
+    <button class="open-btn" onclick="startSurprise()">Tap to Open Your Surprise</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge">December 28 • Special Day</div>
+      <h2>To My Wifey, My Everything</h2>
+      <p>Distance only keeps our hands apart—never our hearts.</p>
+    </header>
+
+    <div class="card">
+      <h3>💌 Open When...</h3>
+      <div class="envelopes">
+        <div>
+          <button class="env-btn" onclick="toggleEnv('e1')">
+            <span>Open when you miss me</span> <span>✦</span>
+          </button>
+          <div id="e1" class="env-content">
+            Close your eyes and take a slow breath. Even though we haven't met in person yet, every late-night talk and every laugh we've shared since January means the world to me. I'm always just one message away.
+          </div>
+        </div>
+
+        <div>
+          <button class="env-btn" onclick="toggleEnv('e2')">
+            <span>Open when you want to smile</span> <span>✦</span>
+          </button>
+          <div id="e2" class="env-content">
+            Just reminding you that you are genuinely the prettiest, sweetest, and most amazing part of my day. Hearing your voice or reading your texts fixes everything instantly.
+          </div>
+        </div>
+
+        <div>
+          <button class="env-btn" onclick="toggleEnv('e3')">
+            <span>Open on the day we finally meet</span> <span>✦</span>
+          </button>
+          <div id="e3" class="env-content">
+            When this day finally arrives, I'm not letting go of you for a very long time. Thank you for being patient with the distance and choosing me every single day.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card letter">
+      <h3>A Letter From Daddy</h3>
+      <p>My dearest Wifey,</p>
+      <p>Happy Birthday, my love. Since the day we first connected, you have turned ordinary days into something soft, warm, and worth looking forward to. You didn't just become my girlfriend—you became my safe place, my favorite notification, and my everything.</p>
+      <p>I know we haven't gotten the chance to celebrate side by side yet, and I wish more than anything I could hand you flowers and hold your hand tonight. Until that day comes, I hope this little website reminds you how deeply loved, appreciated, and cherished you are.</p>
+      <p>May this new year bring you endless happiness, peace, and every dream your heart asks for. I'm so proud of you, and I'm so grateful that you're mine.</p>
+      <div class="signature">Forever yours,<br />Daddy ♡</div>
+    </div>
+
+    <footer>OURS ♡ — A WORLD MADE FOR TWO HEARTS</footer>
+  </div>
+
+  <script>
+    function startSurprise() {
+      const music = document.getElementById('bgMusic');
+      music.play().catch(() => {});
+      document.getElementById('overlay').classList.add('hidden');
+      createSnow();
+    }
+
+    function toggleEnv(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function createSnow() {
+      const chars = ['❄', '✦', '•'];
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snow';
+        flake.textContent = chars[Math.floor(Math.random() * chars.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+        flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        flake.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(flake);
+      }
+    }
+  </script>
+</body>
+</html>
